@@ -1,26 +1,52 @@
-#include <iostream>
+#include<iostream>
+#include<iomanip>
+#include<string>
 using namespace std;
 
-int main() {
-    char rank;
-    cout << "Input your rank: ";
-    cin >> rank;
+char findGrade(double score){
+    if (score > 90) {
+        return 'A';
+    } else if (score > 75) {
+        return 'B';
+    } else if (score > 60) {
+        return 'C';
+    } else if (score > 45) {
+        return 'D';
+    } else {
+        return 'F';
+    }
+}
 
-    if (rank == 'S') {
-        cout << "You have received Super Ultra Rare Unit!!!\n";
-    }
-    if (rank == 'S' || rank == 'A') {
-        cout << "You have received 5 gems.\n";
-    }
-    if (rank == 'S' || rank == 'A' || rank == 'B') {
-        cout << "You have received 1 gems.\n";
-    }
-    if (rank == 'S' || rank == 'A' || rank == 'B' || rank == 'C') {
-        cout << "You have received 2000 coins.\n";
-    }
-    if (rank == 'S' || rank == 'A' || rank == 'B' || rank == 'C' || rank == 'D') {
-        cout << "You have received very KAK items.\n";
-    }
+int main(){
+	//Input the number of students
+	int N,i = 0;
+	cout << "Enter the number of students: ";
+	cin >> N;
+	string name[N];
+	float score[N];	
+	
+	//Store names and scores of students into an array 
+	while(i < N){
+		cout << "Name of student " << i+1 << ": ";
+		cin.ignore();
+		//[Missing Code 2] Get name of the i-th students that may include whitespace.
+		getline(cin, name[i]);
+		cout << "Score of student " << i+1 << ": ";
+		//[Missing Code 3] Get score of the i-th students.
+		cin >> score[i];
+		i++;
+	}
+	
+	//Print names scores and grades
+	i = 0;
+	cout << "---------------------------------------------\n";
+	cout << setw(25) << "Name" << setw(8) << "Score" << setw(8) << "Grade" << "\n";
+	cout << "---------------------------------------------\n";
+	while(i < N){
+		cout << setw(25) << name[i] << setw(8) << score[i] << setw(8) << findGrade(score[i]) << "\n";
+		i++;
+	} 
+	cout << "---------------------------------------------\n";
 
-    return 0;
+	return 0;
 }
